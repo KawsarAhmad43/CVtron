@@ -31,7 +31,7 @@ class CvController extends Controller
         $cv = Cv::create($validated);
 
         // Initialize Default Sections
-        $defaultSections = ['Personal Info', 'Summary', 'Education', 'Experience', 'Projects', 'Skills', 'Achievements', 'Certifications', 'Hobbies', 'References'];
+        $defaultSections = ['Personal Info', 'Career Profiles', 'Education', 'Experience', 'Projects', 'Skills', 'Achievements', 'Certifications', 'Hobbies', 'References'];
         foreach ($defaultSections as $index => $section) {
             $cv->sections()->create([
                 'title' => $section,
@@ -52,6 +52,7 @@ class CvController extends Controller
         // Load User Library for the Picker
         $library = [
             'personal_infos' => $user->personalInfos,
+            'career_profiles' => $user->careerProfiles,
             'educations' => $user->educations,
             'experiences' => $user->experiences,
             'projects' => $user->projects,

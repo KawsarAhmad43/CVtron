@@ -93,6 +93,7 @@ export default function Builder({ auth, cv, library }) {
     // Mapping section types to library keys and models - now supports multiple types per section
     const sectionMap = {
         'personal_info': [{ key: 'personal_infos', model: 'App\\Models\\PersonalInfo' }],
+        'career_profiles': [{ key: 'career_profiles', model: 'App\\Models\\CareerProfile' }],
         'education': [{ key: 'educations', model: 'App\\Models\\Education' }],
         'experience': [
             { key: 'experiences', model: 'App\\Models\\Experience' },
@@ -401,6 +402,15 @@ export default function Builder({ auth, cv, library }) {
                                                                     );
                                                                 }
 
+                                                                // Special rendering for career profiles
+                                                                if (section.section_type === 'career_profiles') {
+                                                                    return (
+                                                                        <div key={content.id}>
+                                                                            <div className="font-bold text-sm">{item.title}</div>
+                                                                        </div>
+                                                                    );
+                                                                }
+
                                                                 // Special rendering for achievements
                                                                 if (section.section_type === 'achievements') {
                                                                     return (
@@ -511,6 +521,7 @@ export default function Builder({ auth, cv, library }) {
                         {createType?.type === 'experiences' && <ExperienceForm item={null} onClose={closeCreateModal} />}
                         {createType?.type === 'projects' && <ProjectForm item={null} onClose={closeCreateModal} />}
                         {createType?.type === 'personal_infos' && <PersonalInfoForm item={null} onClose={closeCreateModal} />}
+                        {createType?.type === 'career_profiles' && <CareerProfileForm item={null} onClose={closeCreateModal} />}
                         {createType?.type === 'skill_categories' && <SkillCategoryForm item={null} onClose={closeCreateModal} />}
                         {createType?.type === 'achievements' && <AchievementForm item={null} onClose={closeCreateModal} />}
                         {createType?.type === 'certifications' && <CertificationForm item={null} onClose={closeCreateModal} />}
